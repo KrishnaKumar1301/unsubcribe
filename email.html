@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unsubscribe - NAIS</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ebebeb;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    /* HEADER WHITE BACKGROUND */
+    .header-container {
+        background: white;
+        padding: 15px 0 12px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        position: relative;
+    }
+
+    .logo-img {
+        height: 65px;
+        width: auto;
+    }
+
+    .header-title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #222;
+    }
+
+    /* PHONE RIGHT SIDE */
+    .phone-box {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+    }
+
+    .phone-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .phone-text {
+        font-size: 15px;
+        font-weight: bold;
+        color: #222;
+    }
+
+    /* MOVING RED BAR */
+    .moving-bar {
+        background: #d40000;
+        color: white;
+        font-weight: 600;
+        padding: 14px 0;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 15px;
+    }
+
+    .scroll-container {
+        display: inline-flex;
+        animation: scroll 18s linear infinite;
+    }
+
+    .scroll-text {
+        padding-right: 60px;
+    }
+
+    @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    /* NEW GIF */
+    .gif-container {
+        margin-top: 40px;
+    }
+
+    .sad-gif {
+        width: 140px;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    h1 {
+        font-size: 34px;
+        margin-top: 10px;
+        color: #333;
+    }
+
+    p {
+        font-size: 15px;
+        color: #666;
+    }
+
+    /* FORM BOX */
+    .form-box {
+        background: white;
+        padding: 30px;
+        width: 360px;
+        margin: 30px auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+
+    input {
+        width: 92%;
+        padding: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        font-size: 15px;
+    }
+
+    .btn {
+        background: #d40000;
+        color: white;
+        padding: 14px;
+        width: 95%;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: #b50000;
+    }
+
+    /* FOOTER */
+    footer {
+        margin-top: 90px;
+        background: #0a0d1d;
+        color: #bfc7d8;
+        padding: 40px 0 50px;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-container">
+    <div class="header">
+        <img class="logo-img" src="https://files.catbox.moe/lrwd3r.png" alt="NAIS Logo">
+
+        <div class="header-title">New York Area Immigration Services</div>
+
+        <a class="phone-box" href="tel:+17189739373">
+            <img class="phone-icon" src="https://cdn-icons-png.flaticon.com/512/159/159832.png">
+            <span class="phone-text">+1 (718) 973-9373</span>
+        </a>
+    </div>
+</div>
+
+<!-- MOVING RED BAR -->
+<div class="moving-bar">
+    <div class="scroll-container">
+        <div class="scroll-text">
+            Documentation Support • Case Management Services • Attorney Support Solutions • Backend Support for Law Firms & Attorneys • EB-1A • EB-2 NIW • O-1 Visa • PERM Labor Certification • RFE Documentation Support • Case Management Services • Attorney Support Solutions •
+        </div>
+
+        <div class="scroll-text">
+            Documentation Support • Case Management Services • Attorney Support Solutions • Backend Support for Law Firms & Attorneys • EB-1A • EB-2 NIW • O-1 Visa • PERM Labor Certification • RFE Documentation Support • Case Management Services • Attorney Support Solutions •
+        </div>
+    </div>
+</div>
+
+<!-- SAD GIF -->
+<div class="gif-container">
+    <img class="sad-gif" src="https://files.catbox.moe/4xal7b.gif" alt="Sad GIF">
+</div>
+
+<h1>Hard to see you go...</h1>
+<p>If you'd like to unsubscribe, please enter your email below.</p>
+
+<!-- FORM -->
+<div class="form-box">
+    <input id="email" type="email" placeholder="Enter your email address..." required>
+    <button class="btn" onclick="sendEmail()">Unsubscribe Me →</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    If you ever want to come back, we'll always be here to support your immigration journey.<br><br>
+    © 2026 New York Area Immigration Services. All rights reserved.
+</footer>
+
+<script>
+function sendEmail() {
+    let email = document.getElementById("email").value.trim();
+
+    if (!email) {
+        alert("Please enter your email.");
+        return;
+    }
+
+    fetch("https://formsubmit.co/ajax/rahul@newyorkareaimmigrationservices.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            email: email,
+            action: "Unsubscribe Request"
+        })
+    })
+    .then(() => {
+        alert("Unsubscribe request sent!");
+        document.getElementById("email").value = "";
+    })
+}
+</script>
+
+</body>
+</html>
